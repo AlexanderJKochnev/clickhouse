@@ -1,7 +1,8 @@
 services:
   clickhouse:
     # image: clickhouse:local
-    image: clickhouse/clickhouse-server:26.4.2.10
+    image: clickhouse/clickhouse-server:26.10
+    # image: clickhouse/clickhouse-server:26.4.2.10
     # image: clickhouse/clickhouse-server:latest
     container_name: clickhouse_search
     restart: unless-stopped
