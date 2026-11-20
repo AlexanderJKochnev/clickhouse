@@ -2,7 +2,7 @@
 ## схема
 ### Postgres -> (WAL репликация) -> wine_replica.items (в ClickHouse).
 ### wine_replica.items -> (Внутренний MV) -> items_search (с индексом).
-
+docker exec -it clickhouse_search clickhouse-client
 
 
 SHOW DATABASES;
