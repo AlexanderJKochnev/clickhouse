@@ -55,6 +55,7 @@ services:
       - WEED_MAX_MEMORY=4294967296
     volumes:
       - ${BIND_VOLUMES}/seaweedfs/master:/data
+      - ${BIND_VOLUMES}/backup_tmp_sw:/tmp/seaweedfs
     ulimits:
       nofile:
         soft: ${SOFT}
