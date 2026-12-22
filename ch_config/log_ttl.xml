@@ -1,0 +1,28 @@
+<clickhouse>
+    <!-- Отключаем запись текстовых логов в таблицу (они и так идут в stdout контейнера) -->
+    <text_log remove="1" />
+
+    <!-- Отключаем профайлер стек-трейсов (нужен только разработчикам ядра CH) -->
+    <trace_log remove="1" />
+
+    <!-- Отключаем посекундные асинхронные метрики (282 млн строк) -->
+    <asynchronous_metric_log remove="1" />
+
+    <!-- Для остальных логов ставим TTL: удалять записи старше 3 дней -->
+    <part_log>
+        <ttl>event_date + INTERVAL 3 DAY</ttl>
+    </part_log>
+
+    <metric_log>
+        <ttl>event_date + INTERVAL 3 DAY</ttl>
+    </metric_log>
+
+    <processors_profile_log>
+        <ttl>event_date + INTERVAL 3 DAY</ttl>
+    </processors_profile_log>
+
+    <!-- Полезный query_log оставляем на 7 дней -->
+    <query_log>
+        <ttl>event_date + INTERVAL 7 DAY</ttl>
+    </query_log>
+</clickhouse>
